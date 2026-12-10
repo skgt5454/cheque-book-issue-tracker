@@ -27,6 +27,8 @@ public:
     void displayAccount() const;
 
     void restoreAccountStatus(bool status);
+
+    void createAccount(int accNo, std::string name);
 };
 
 #endif

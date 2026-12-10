@@ -54,3 +54,10 @@ void BankAccount::restoreAccountStatus(bool status)
 {
     isActive = status;
 }
+
+void BankAccount::createAccount(int accNo, string name)
+{
+    accountNumber = accNo;
+    customerName = name;
+    isActive = true;
+}
