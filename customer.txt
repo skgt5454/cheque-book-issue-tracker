@@ -1,0 +1,3 @@
+Account Number: 101
+Customer Name: Rahul
+Account Status: ACTIVE

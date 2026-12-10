@@ -1,20 +1,28 @@
+
 #include <iostream>
-#include "ChequeBook.h"
+#include "ChequeBookTracker.h"
+
 using namespace std;
 
 int main()
 {
-    ChequeBook book(25);
+    ChequeBookTracker tracker(
+        101,
+        "Rahul",
+        25
+    );
+    tracker.loadData();
 
     int choice, count;
 
     do
     {
         cout << "\n===== CHEQUE BOOK TRACKER =====\n";
-        cout << "1. Use Leaves\n";
-        cout << "2. Check Remaining Leaves\n";
-        cout << "3. Display Details\n";
-        cout << "4. Exit\n";
+        cout << "1. Use Cheque Leaves\n";
+        cout << "2. Issue New Cheque Book\n";
+        cout << "3. Display Status\n";
+        cout << "4. Close Account\n";
+        cout << "5. Exit\n";
 
         cout << "Enter choice: ";
         cin >> choice;
@@ -24,27 +32,32 @@ int main()
             case 1:
                 cout << "Enter leaves to use: ";
                 cin >> count;
-                book.useLeaves(count);
+                tracker.useChequeLeaves(count);
                 break;
 
             case 2:
-                cout << "Remaining Leaves: "
-                     << book.remainingLeaves() << endl;
+                tracker.issueNewBook();
                 break;
 
             case 3:
-                book.displayDetails();
+                tracker.displayStatus();
                 break;
 
             case 4:
-                cout << "Exiting program...\n";
+                tracker.closeBankAccount();
+                break;
+
+            case 5:
+                cout << "Exiting...\n";
                 break;
 
             default:
                 cout << "Invalid choice!\n";
         }
+        tracker.saveData();
 
-    } while (choice != 4);
+    }
+     while (choice != 5);
 
     return 0;
 }

@@ -3,23 +3,30 @@
 #define BANKACCOUNT_H
 
 #include <string>
-using namespace std;
 
 class BankAccount
 {
 private:
     int accountNumber;
-    string customerName;
+    std::string customerName;
     bool isActive;
 
 public:
-    BankAccount(int accNo, string name);
+    BankAccount();
+
+    BankAccount(int accNo, std::string name);
 
     void closeAccount();
 
     bool getAccountStatus() const;
 
+    int getAccountNumber() const;
+
+    std::string getCustomerName() const;
+
     void displayAccount() const;
+
+    void restoreAccountStatus(bool status);
 };
 
 #endif

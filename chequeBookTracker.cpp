@@ -2,6 +2,7 @@
 #include <iostream>
 #include <stdexcept>
 #include "ChequeBookTracker.h"
+#include <fstream>
 
 using namespace std;
 
@@ -54,3 +55,46 @@ void ChequeBookTracker::closeBankAccount()
 {
     account.closeAccount();
 }
+
+void ChequeBookTracker::saveData() const
+{
+    ofstream fout("tracker.txt");
+
+    if (!fout)
+    {
+        cout << "Unable to save data!\n";
+        return;
+    }
+
+    fout << book.getUsedLeaves() << endl;
+    fout << account.getAccountStatus() << endl;
+
+    fout.close();
+
+    cout << "Data saved successfully!\n";
+}
+
+void ChequeBookTracker::loadData()
+{
+    ifstream fin("tracker.txt");
+
+    if (!fin)
+    {
+        cout << "No previous data found. Starting fresh.\n";
+        return;
+    }
+
+    int used;
+    bool status;
+
+    if (fin >> used >> status)
+    {
+        book.restoreUsedLeaves(used);
+        account.restoreAccountStatus(status);
+
+        cout << "Previous data loaded successfully!\n";
+    }
+
+    fin.close();
+}
+

@@ -1,3 +1,4 @@
+
 #ifndef CHEQUEBOOK_H
 #define CHEQUEBOOK_H
 
@@ -13,6 +14,10 @@ public:
     void useLeaves(int count);
 
     int remainingLeaves() const;
+
+    int getUsedLeaves() const;
+
+    void restoreUsedLeaves(int count);
 
     void displayDetails() const;
 };

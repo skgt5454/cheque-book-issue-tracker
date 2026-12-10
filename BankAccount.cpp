@@ -4,7 +4,15 @@
 
 using namespace std;
 
-// Constructor
+// Default Constructor
+BankAccount::BankAccount()
+{
+    accountNumber = 0;
+    customerName = "";
+    isActive = false;
+}
+
+// Parameterized Constructor
 BankAccount::BankAccount(int accNo, string name)
 {
     accountNumber = accNo;
@@ -12,29 +20,37 @@ BankAccount::BankAccount(int accNo, string name)
     isActive = true;
 }
 
-// Close bank account
 void BankAccount::closeAccount()
 {
     isActive = false;
     cout << "Account closed successfully!\n";
 }
 
-// Check account status
 bool BankAccount::getAccountStatus() const
 {
     return isActive;
 }
 
-// Display account details
+int BankAccount::getAccountNumber() const
+{
+    return accountNumber;
+}
+
+string BankAccount::getCustomerName() const
+{
+    return customerName;
+}
+
 void BankAccount::displayAccount() const
 {
     cout << "\n----- ACCOUNT DETAILS -----\n";
-
     cout << "Account Number: " << accountNumber << endl;
     cout << "Customer Name: " << customerName << endl;
 
-    if (isActive)
-        cout << "Account Status: ACTIVE\n";
-    else
-        cout << "Account Status: CLOSED\n";
+    cout << "Account Status: "
+         << (isActive ? "ACTIVE" : "CLOSED") << endl;
+}
+void BankAccount::restoreAccountStatus(bool status)
+{
+    isActive = status;
 }

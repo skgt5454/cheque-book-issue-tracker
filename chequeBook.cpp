@@ -42,3 +42,16 @@ void ChequeBook::displayDetails() const
     cout << "Used Leaves: " << usedLeaves << endl;
     cout << "Remaining Leaves: " << remainingLeaves() << endl;
 }
+
+int ChequeBook::getUsedLeaves() const
+{
+    return usedLeaves;
+}
+
+void ChequeBook::restoreUsedLeaves(int count)
+{
+    if (count >= 0 && count <= totalLeaves)
+    {
+        usedLeaves = count;
+    }
+}

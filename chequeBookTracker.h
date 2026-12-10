@@ -2,6 +2,8 @@
 #ifndef CHEQUEBOOKTRACKER_H
 #define CHEQUEBOOKTRACKER_H
 
+#include <string>
+
 #include "BankAccount.h"
 #include "ChequeBook.h"
 
@@ -14,7 +16,7 @@ private:
 public:
     ChequeBookTracker(
         int accNo,
-        string name,
+        std::string name,
         int totalLeaves
     );
 
@@ -25,6 +27,10 @@ public:
     void displayStatus() const;
 
     void closeBankAccount();
+
+    void saveData() const;
+    
+    void loadData();
 };
 
 #endif
